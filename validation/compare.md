@@ -56,16 +56,63 @@ Plot: R 4-panel diagnostic saved at
 
 ---
 
-## Example 2 — Growth / centiles (abdom, BCT)  — _Phase 3_
+With `pb()` smoothers the per-term coefficient SEs are approximate (gamlss
+warns), and `df` is the effective (fractional) degrees of freedom — so for
+examples 2 and 4 the load-bearing checks are **deviance / AIC / SBC** and the
+**fitted / centile values**, which are robust. The worker reproduces every R
+value below exactly (verified in `test_worker_local.R`); the SPSS columns
+confirm the data-marshalling + plotting round-trip.
 
-`gamlss(y ~ pb(x), sigma.fo = ~pb(x), family = BCT, data = abdom)` — centile
-curves + worm plot. Reference & SPSS rows to be added in Phase 3.
+## Example 2 — Growth / centiles (abdom, BCT)
 
-## Example 3 — Counts (aids, PO vs NBI)  — _Phase 3_
+- `gamlss(y ~ pb(x), sigma.fo = ~pb(x), family = BCT)`  (nu, tau ~ 1)
+- SPSS: `STATS GAMLSS DEPENDENT=y /MODEL MU=x MUSMOOTH=PB SIGMA=x SIGMASMOOTH=PB /FAMILY DIST=BCT`
+- Data: `data/abdom.{sav,csv}` (n = 610)
 
-`gamlss(y ~ pb(x) + qrt, family = PO)` vs `... family = NBI` — fitted curve,
-overdispersion, GAIC comparison.
+| Statistic       | R reference | SPSS  | Match |
+|-----------------|-------------|-------|-------|
+| Global deviance | 4770.9932   | _TBD_ |       |
+| AIC             | 4794.5165   | _TBD_ |       |
+| SBC             | 4846.4259   | _TBD_ |       |
+| df (effective)  | 11.762      | _TBD_ |       |
 
-## Example 4 — Model comparison / diagnostics (abdom, BCCG vs BCT)  — _Phase 3_
+Fitted parameters at x = 20: mu 152.3268, sigma 0.05601, nu -0.1076, tau 12.0645.
 
-Compare `GAIC()` across families; worm-plot fidelity.
+Centiles (`centiles.pred`, columns = 5th / 50th / 95th):
+
+| x  | 5th     | 50th    | 95th    | SPSS |
+|----|---------|---------|---------|------|
+| 15 |  83.399 |  94.584 | 107.454 | _TBD_ |
+| 25 | 188.730 | 205.391 | 223.697 | _TBD_ |
+| 35 | 282.286 | 308.761 | 338.015 | _TBD_ |
+
+Plots: `output/abdom_bct_centiles_R.png`, `output/abdom_bct_worm_R.png`.
+
+## Example 3 — Counts (aids, PO vs NBI)
+
+- `gamlss(y ~ pb(x) + qrt, family = PO)` vs `... family = NBI`
+- SPSS: `/MODEL MU=x qrt MUSMOOTH=PB /FAMILY DIST=PO` (then `DIST=NBI`)
+- Data: `data/aids.{sav,csv}` (n = 45)
+
+| Statistic       | PO (R ref) | NBI (R ref) | PO SPSS | NBI SPSS |
+|-----------------|------------|-------------|---------|----------|
+| Global deviance | 387.1547   | 366.9258    | _TBD_   | _TBD_    |
+| AIC             | 407.5666   | 390.1036    | _TBD_   | _TBD_    |
+| SBC             | 426.0053   | 411.0407    | _TBD_   | _TBD_    |
+
+NBI has the lower AIC (390.10 < 407.57) → preferred; the Poisson is
+overdispersed. Plot: `output/aids_counts_R.png`.
+
+## Example 4 — Model comparison / diagnostics (abdom, BCCG vs BCT)
+
+- `gamlss(y ~ pb(x), sigma.fo = ~pb(x), family = BCCG)` vs `... family = BCT`
+- SPSS: as Example 2 with `DIST=BCCG`, then `DIST=BCT`
+
+| Statistic       | BCCG (R ref) | BCT (R ref) | BCCG SPSS | BCT SPSS |
+|-----------------|--------------|-------------|-----------|----------|
+| Global deviance | 4778.7004    | 4770.9932   | _TBD_     | _TBD_    |
+| AIC             | 4799.8115    | 4794.5165   | _TBD_     | _TBD_    |
+| SBC             | 4846.3981    | 4846.4259   | _TBD_     | _TBD_    |
+
+BCT has the lower AIC (4794.52 < 4799.81) → the extra kurtosis parameter
+earns its keep. Compare worm plots for both fits.

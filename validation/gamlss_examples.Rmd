@@ -17,12 +17,14 @@ land in `compare.md`. Datasets are exported once to `data/` so both sides
 consume identical inputs.
 
 ```{r export-data}
-data(rent, package = "gamlss.data")
-if (!file.exists("data/rent.csv")) {
-  dir.create("data", showWarnings = FALSE)
-  write.csv(rent, "data/rent.csv", row.names = FALSE)
+dir.create("data", showWarnings = FALSE)
+dir.create("output", showWarnings = FALSE)
+for (ds in c("rent", "abdom", "aids")) {
+  data(list = ds, package = "gamlss.data")
+  d <- get(ds)
+  write.csv(d, sprintf("data/%s.csv", ds), row.names = FALSE)
   if (requireNamespace("haven", quietly = TRUE))
-    haven::write_sav(rent, "data/rent.sav")
+    haven::write_sav(d, sprintf("data/%s.sav", ds))
 }
 ```
 
@@ -50,28 +52,48 @@ wp(m1)
 
 ---
 
-## Example 2 — Growth / centiles (abdom, BCT) — _Phase 3_
+## Example 2 — Growth / centiles (abdom, BCT)
 
-```{r ex2, eval=FALSE}
-data(abdom, package = "gamlss.data")
-m2 <- gamlss(y ~ pb(x), sigma.fo = ~pb(x), family = BCT, data = abdom)
-summary(m2); plot(m2); wp(m2, xvar = abdom$x)
-centiles(m2, xvar = abdom$x)
+SPSS equivalent: `MU=x MUSMOOTH=PB SIGMA=x SIGMASMOOTH=PB /FAMILY DIST=BCT`.
+
+```{r ex2-fit}
+m2 <- gamlss(y ~ pb(x), sigma.fo = ~pb(x), family = BCT, data = abdom, trace = FALSE)
+data.frame(Statistic = c("N", "deviance", "AIC", "SBC", "df.fit"),
+           Value = c(nobs(m2), deviance(m2), GAIC(m2, k = 2),
+                     GAIC(m2, k = log(nobs(m2))), m2$df.fit))
+centiles.pred(m2, xname = "x", xvalues = c(15, 25, 35), cent = c(5, 50, 95))
 ```
 
-## Example 3 — Counts (aids, PO vs NBI) — _Phase 3_
-
-```{r ex3, eval=FALSE}
-data(aids, package = "gamlss.data")
-m3p <- gamlss(y ~ pb(x) + qrt, family = PO,  data = aids)
-m3n <- gamlss(y ~ pb(x) + qrt, family = NBI, data = aids)
-GAIC(m3p, m3n)
+```{r ex2-plots, fig.width=9, fig.height=7}
+centiles(m2, xvar = abdom$x, cent = c(5, 25, 50, 75, 95))
+wp(m2)
 ```
 
-## Example 4 — Model comparison / diagnostics (abdom, BCCG vs BCT) — _Phase 3_
+## Example 3 — Counts (aids, PO vs NBI)
 
-```{r ex4, eval=FALSE}
-mA <- gamlss(y ~ pb(x), sigma.fo = ~pb(x), family = BCCG, data = abdom)
-mB <- gamlss(y ~ pb(x), sigma.fo = ~pb(x), family = BCT,  data = abdom)
-GAIC(mA, mB); wp(mA); wp(mB)
+SPSS equivalent: `MU=x qrt MUSMOOTH=PB /FAMILY DIST=PO` (then `DIST=NBI`).
+
+```{r ex3-fit}
+m3p <- gamlss(y ~ pb(x) + qrt, family = PO,  data = aids, trace = FALSE)
+m3n <- gamlss(y ~ pb(x) + qrt, family = NBI, data = aids, trace = FALSE)
+GAIC(m3p, m3n)            # NBI preferred (lower AIC) -> Poisson overdispersed
+```
+
+```{r ex3-plot, fig.width=9, fig.height=6}
+o <- order(aids$x)
+plot(aids$x, aids$y, pch = 19, col = "grey40", xlab = "x", ylab = "y")
+lines(aids$x[o], fitted(m3p, "mu")[o], col = "blue", lwd = 2)
+lines(aids$x[o], fitted(m3n, "mu")[o], col = "red", lwd = 2, lty = 2)
+legend("topleft", c("PO", "NBI"), col = c("blue", "red"), lty = c(1, 2), lwd = 2)
+```
+
+## Example 4 — Model comparison / diagnostics (abdom, BCCG vs BCT)
+
+```{r ex4-fit}
+m4cg <- gamlss(y ~ pb(x), sigma.fo = ~pb(x), family = BCCG, data = abdom, trace = FALSE)
+GAIC(m4cg, m2)           # m2 is the BCT fit from Example 2; BCT preferred
+```
+
+```{r ex4-plots, fig.width=6, fig.height=6}
+wp(m4cg); wp(m2)
 ```
