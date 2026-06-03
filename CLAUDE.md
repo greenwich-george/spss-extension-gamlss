@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project status
 
-Pre-implementation. The repository currently holds documentation only — `README.md`, this file, `docs/ROADMAP.md` (the design/scoping plan), and `docs/templates/` (commit + PR conventions). No extension source, build config, or tests exist yet. `docs/ROADMAP.md` is the source of truth for scope and phasing; keep it and this file in sync as code lands.
+Phases 0–2 done. The `STATS GAMLSS` command source exists in `src/` (`STATS_GAMLSS.xml` + `STATS_GAMLSS.R`) and its worker logic is **unit-tested in WSL** against the R reference (`validation/test_worker_local.R`, all green). Not yet run inside SPSS — that's the Windows closed-loop (build the `.spe`, install, fill the SPSS column in `validation/compare.md`). `docs/ROADMAP.md` is the source of truth for scope and phasing; keep it and this file in sync. Pending: Phase 3 (validate in SPSS), Phase 4 (custom dialog), Phase 5 (ship).
 
 ## Goal
 
@@ -31,9 +31,10 @@ Shipped as **`dist/STATS_GAMLSS.spe`** — a zip of `src/` + dialog + docs, inst
 
 ## Development workflow
 
-- **Fast inner loop (no packaging):** prototype worker logic inside `BEGIN PROGRAM R. ... END PROGRAM.` in SPSS syntax with hard-coded args against a loaded `.sav` — iterate without rebuilding the bundle.
-- **Bundle:** zip `src/` (+ dialog/docs) into `dist/STATS_GAMLSS.spe`.
-- **Install/test:** *Extensions ▸ Install Local Extension Bundle*, then run `validation/stats_gamlss_examples.sps`.
+- **Worker unit test (WSL, no SPSS):** `Rscript validation/test_worker_local.R` mocks the SPSS R API (`spssdata.GetDataFromSPSS`, `spsspivottable.Display`, …) and runs `gamlssWorker()` against the rent reference + breadth smokes. Run this after any change to `src/STATS_GAMLSS.R`.
+- **Fast inner loop in SPSS (no packaging):** prototype worker logic inside `BEGIN PROGRAM R. ... END PROGRAM.` with hard-coded args against a loaded `.sav` — iterate without rebuilding the bundle.
+- **Bundle:** built with SPSS's *Extensions ▸ Create Extension Bundle* (records metadata + R deps), not a hand-made zip — see `docs/extension.md`. Output `dist/STATS_GAMLSS.spe`.
+- **Install/test:** *Extensions ▸ Install Local Extension Bundle*, then run the `STATS GAMLSS` syntax in `docs/extension.md` (Phase 3 will add `validation/stats_gamlss_examples.sps`).
 - **Reproducibility harness:** `validation/gamlss_examples.Rmd` runs the analyses in raw R; the `.sps` runs the same via `STATS GAMLSS` on identical `.sav`/`.csv` data; `validation/compare.md` records the side-by-side numbers/plots and tolerances. Four example types: simple distributional regression (`rent`/GA), growth/centiles (`abdom`/BCT), counts (`aids`/PO vs NBI), and model comparison/diagnostics (GAIC + worm plots).
 
 ## Version control conventions
