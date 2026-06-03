@@ -12,11 +12,12 @@
 *   - SPSS Statistics 29/30 with the Integration Plug-in for R.
 *   - gamlss installed into SPSS's bundled R (one-time).
 *
-* EDIT THE PATH on the GET FILE line to where you cloned the repo.
+* BEFORE RUNNING: Edit ▸ Replace every <<REPO>> with your clone path,
+* forward slashes, e.g. C:/Users/george/spss-extension-gamlss
 * =====================================================================.
 
 * ---- 1. Load the identical input data the R reference used ----------.
-GET FILE='C:\Users\YOU\spss-extension-gamlss\validation\data\rent.sav'.
+GET FILE='<<REPO>>/validation/data/rent.sav'.
 DATASET NAME rent.
 
 * ---- 2. Fit GAMLSS on the ACTIVE dataset and show results ----------.

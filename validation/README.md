@@ -17,10 +17,15 @@ side in [`compare.md`](compare.md).
 ## Workflow
 
 1. **R side (here, WSL):** knit `gamlss_examples.Rmd` (or run the chunks) to
-   regenerate the reference numbers and `data/` exports.
-2. **SPSS side (Windows):** follow [`../docs/install.md`](../docs/install.md) to
-   install gamlss into SPSS's R, then run `spike_rent_ga.sps`.
-3. Fill the SPSS column in `compare.md`; confirm it matches R.
+   regenerate the reference numbers and `data/` exports; run
+   `test_worker_local.R` to check the worker against them.
+2. **SPSS side (Windows):** follow [`../docs/testing.md`](../docs/testing.md) —
+   Tier A (`windows/run_selfcheck.sps`, automated) then Tier B
+   (`stats_gamlss_examples.sps`, visual). Push results from
+   `windows/results/` back to the repo.
+
+`windows/` holds the Windows-only test harness; `windows/results/` is where the
+pushed-back result files land.
 
 Current status: **all four examples'** R reference is locked in and the worker
 is verified against it in WSL (`test_worker_local.R`). The SPSS columns in
