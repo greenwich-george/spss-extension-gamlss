@@ -29,6 +29,23 @@ Shipped as **`dist/STATS_GAMLSS.spe`** — a zip of `src/` + dialog + docs, inst
 - Target **SPSS Statistics 29/30** — ships R 4.2 and the Integration Plug-in for R built in.
 - **`gamlss` is not preinstalled** in SPSS's R and must be added to the SPSS-managed R library (`install.packages(c("gamlss","gamlss.dist","gamlss.data"))` via `BEGIN PROGRAM R.`). This is the most likely setup blocker — see `docs/ROADMAP.md` Risks.
 
+## Testing workflow (WSL dev / Windows round-trip)
+
+**All development is done in WSL; all SPSS round-trip tests are run by the user
+on a Windows laptop that has SPSS + R but no Claude Code.** The user runs test
+scripts, which emit result files, and pushes them back to the repo (typically on
+a `windows-test-results` branch); Claude reviews them in WSL against the locked
+reference and fixes issues here. Never assume an SPSS test can be run from WSL —
+write a script for the user instead. Full protocol: `docs/testing.md`.
+
+- **Tier A** (`validation/windows/run_selfcheck.sps` + `selfcheck.R`): runs the
+  worker inside SPSS's R against the real `.sav` files and auto-writes
+  `validation/windows/results/selfcheck_results.csv` (expected vs actual
+  deviance/AIC/SBC). No extension install needed; objective pass/fail.
+- **Tier B** (`validation/stats_gamlss_examples.sps`): the installed command
+  end-to-end; visual Viewer checks recorded in `results/tierB_notes.md`.
+- All SPSS scripts use a `<<REPO>>` placeholder the user find/replaces.
+
 ## Development workflow
 
 - **Worker unit test (WSL, no SPSS):** `Rscript validation/test_worker_local.R` mocks the SPSS R API (`spssdata.GetDataFromSPSS`, `spsspivottable.Display`, …) and runs `gamlssWorker()` against the rent reference + breadth smokes. Run this after any change to `src/STATS_GAMLSS.R`.
