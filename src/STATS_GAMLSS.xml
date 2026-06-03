@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Syntax specification for the STATS GAMLSS extension command.
+  SPSS uses this to parse/validate the command before dispatching the
+  parsed arguments to Run() in STATS_GAMLSS.R. The keyword names, the
+  subcommands, and the value lists here MUST stay in sync with the
+  spsspkg.Template() declarations in STATS_GAMLSS.R.
+-->
+<Command xmlns="http://xml.spss.com/spss/extension"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="extension-1.0.xsd"
+         Name="STATS GAMLSS" Language="R">
+
+  <!-- Anonymous leading subcommand: the response variable. -->
+  <Subcommand Name="" IsArbitrary="False" Occurrence="Optional">
+    <Parameter Name="DEPENDENT" ParameterType="VariableName"/>
+  </Subcommand>
+
+  <!-- Per-parameter model terms (mu/sigma/nu/tau) + smoother toggles. -->
+  <Subcommand Name="MODEL" Occurrence="Optional">
+    <Parameter Name="MU"          ParameterType="VariableNameList"/>
+    <Parameter Name="SIGMA"       ParameterType="VariableNameList"/>
+    <Parameter Name="NU"          ParameterType="VariableNameList"/>
+    <Parameter Name="TAU"         ParameterType="VariableNameList"/>
+    <Parameter Name="MUSMOOTH"    ParameterType="Keyword"/>
+    <Parameter Name="SIGMASMOOTH" ParameterType="Keyword"/>
+    <Parameter Name="NUSMOOTH"    ParameterType="Keyword"/>
+    <Parameter Name="TAUSMOOTH"   ParameterType="Keyword"/>
+  </Subcommand>
+
+  <!-- Distribution family from gamlss.dist. -->
+  <Subcommand Name="FAMILY" Occurrence="Optional">
+    <Parameter Name="DIST" ParameterType="Keyword"/>
+  </Subcommand>
+
+  <!-- Fitting controls. -->
+  <Subcommand Name="OPTIONS" Occurrence="Optional">
+    <Parameter Name="METHOD"  ParameterType="Keyword"/>
+    <Parameter Name="NCYC"    ParameterType="Integer"/>
+    <Parameter Name="MISSING" ParameterType="Keyword"/>
+  </Subcommand>
+
+  <!-- Output selection (each a YES/NO keyword -> bool in R). -->
+  <Subcommand Name="OUTPUT" Occurrence="Optional">
+    <Parameter Name="SUMMARY"  ParameterType="Keyword"/>
+    <Parameter Name="FITSTATS" ParameterType="Keyword"/>
+    <Parameter Name="DIAGPLOT" ParameterType="Keyword"/>
+    <Parameter Name="WORMPLOT" ParameterType="Keyword"/>
+    <Parameter Name="TERMPLOT" ParameterType="Keyword"/>
+    <Parameter Name="CENTILES" ParameterType="Keyword"/>
+  </Subcommand>
+
+  <!-- Save fitted values / residuals to a NEW dataset (see worker note). -->
+  <Subcommand Name="SAVE" Occurrence="Optional">
+    <Parameter Name="FITTED"    ParameterType="VariableName"/>
+    <Parameter Name="RESIDUALS" ParameterType="VariableName"/>
+    <Parameter Name="DATASET"   ParameterType="VariableName"/>
+  </Subcommand>
+
+</Command>
