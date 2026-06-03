@@ -1,0 +1,77 @@
+---
+title: "GAMLSS reference analyses (R 'truth' for SPSS reproducibility)"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+## Use the project user library when run in WSL; harmless elsewhere.
+try(.libPaths("~/Rlib"), silent = TRUE)
+library(gamlss)
+```
+
+This document produces the **authoritative R reference** for each validation
+example. The matching `STATS GAMLSS` / spike syntax is in
+`stats_gamlss_examples.sps` (and `spike_rent_ga.sps` for Example 1). Numbers
+land in `compare.md`. Datasets are exported once to `data/` so both sides
+consume identical inputs.
+
+```{r export-data}
+data(rent, package = "gamlss.data")
+if (!file.exists("data/rent.csv")) {
+  dir.create("data", showWarnings = FALSE)
+  write.csv(rent, "data/rent.csv", row.names = FALSE)
+  if (requireNamespace("haven", quietly = TRUE))
+    haven::write_sav(rent, "data/rent.sav")
+}
+```
+
+## Example 1 — Simple distributional regression (rent, Gamma)
+
+```{r ex1-fit}
+m1 <- gamlss(R ~ Fl + A, family = GA, data = rent, trace = FALSE)
+summary(m1)
+```
+
+```{r ex1-stats}
+data.frame(
+  Statistic = c("N", "Global deviance", "AIC", "SBC", "df.fit", "Rsq"),
+  Value = c(nobs(m1), deviance(m1), GAIC(m1, k = 2),
+            GAIC(m1, k = log(nobs(m1))), m1$df.fit, Rsq(m1)))
+```
+
+```{r ex1-plot, fig.width=9, fig.height=7.5}
+plot(m1)   # 4-panel residual diagnostics
+```
+
+```{r ex1-worm, fig.width=6, fig.height=6}
+wp(m1)
+```
+
+---
+
+## Example 2 — Growth / centiles (abdom, BCT) — _Phase 3_
+
+```{r ex2, eval=FALSE}
+data(abdom, package = "gamlss.data")
+m2 <- gamlss(y ~ pb(x), sigma.fo = ~pb(x), family = BCT, data = abdom)
+summary(m2); plot(m2); wp(m2, xvar = abdom$x)
+centiles(m2, xvar = abdom$x)
+```
+
+## Example 3 — Counts (aids, PO vs NBI) — _Phase 3_
+
+```{r ex3, eval=FALSE}
+data(aids, package = "gamlss.data")
+m3p <- gamlss(y ~ pb(x) + qrt, family = PO,  data = aids)
+m3n <- gamlss(y ~ pb(x) + qrt, family = NBI, data = aids)
+GAIC(m3p, m3n)
+```
+
+## Example 4 — Model comparison / diagnostics (abdom, BCCG vs BCT) — _Phase 3_
+
+```{r ex4, eval=FALSE}
+mA <- gamlss(y ~ pb(x), sigma.fo = ~pb(x), family = BCCG, data = abdom)
+mB <- gamlss(y ~ pb(x), sigma.fo = ~pb(x), family = BCT,  data = abdom)
+GAIC(mA, mB); wp(mA); wp(mB)
+```
