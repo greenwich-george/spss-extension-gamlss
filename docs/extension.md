@@ -32,12 +32,25 @@ reason the bundle is **not** committed here — only the sources are.)
 *Extensions ▸ Install Local Extension Bundle…* → pick `STATS_GAMLSS.spe`.
 The `STATS GAMLSS` command is then available in syntax.
 
-### Faster dev loop (skip packaging)
+### Faster dev loop (no repackaging) — recommended while iterating
 
-While iterating you don't need to rebuild the bundle each time. Install the
-syntax spec once and source the R, then call `Run` — or just exercise the
-worker directly as `validation/spike_rent_ga.sps` does with a `BEGIN PROGRAM R`
-block.
+Rebuilding the `.spe` for every code change is tedious. Instead, point SPSS at
+the repo's `src/` directly so it loads the command from there:
+
+1. Set the OS environment variable **`SPSS_EXTENSIONS_PATH`** to your clone's
+   `src` folder, e.g. `C:\Users\george\spss-extension-gamlss\src`
+   (Windows: *Settings ▸ Edit environment variables for your account*; multiple
+   paths are `;`-separated).
+2. **Restart SPSS.** It scans that folder, finds `STATS_GAMLSS.xml`, and
+   registers `STATS GAMLSS`.
+
+After that, the iteration loop is just: Claude pushes a fix → you `git pull` →
+**restart SPSS** (so it re-reads the updated `STATS_GAMLSS.R`) → re-run. No
+Create Extension Bundle, no reinstall.
+
+(If for any reason the command doesn't register this way on your version, fall
+back to the Build + Install steps above.) The `.spe` is only needed for final
+distribution (Phase 5).
 
 ## Run — example syntax
 
