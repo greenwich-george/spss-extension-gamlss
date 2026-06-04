@@ -11,6 +11,8 @@ exclude:
   - ROADMAP.md
   - DIALOG.md
   - TESTING.md
+  - ARCHITECTURE.md
+  - RELEASING.md
   - README.md
   - INSTALL.md
   - USAGE.md
