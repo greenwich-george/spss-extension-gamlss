@@ -30,6 +30,13 @@ gamlss.quiet <- function(expr) {
     force(expr)
 }
 
+# Evaluate a plotting call, discarding the residual-summary / centile text that
+# base gamlss plot functions print to stdout (it would otherwise show as raw
+# console text in the SPSS Viewer); the graphic itself still renders.
+gamlss.plotQuiet <- function(expr) {
+    invisible(utils::capture.output(try(expr, silent = TRUE)))
+}
+
 #-----------------------------------------------------------------------
 # Entry point called by SPSS.
 #-----------------------------------------------------------------------
@@ -61,8 +68,9 @@ Run <- function(args) {
         # SPSS passes keyword values in lower case, so value lists must be
         # lower case; the worker upper-cases them back for gamlss.
         spsspkg.Template("DIST",        subc = "FAMILY", ktype = "str", var = "family",
-                         vallist = list("no", "ga", "ig", "lo", "bccg",
-                                        "bct", "bcpe", "po", "nbi", "nbii")),
+                         vallist = list("no", "ga", "ig", "lo", "logno", "wei",
+                                        "tf", "bccg", "bct", "bcpe",
+                                        "po", "nbi", "nbii", "zip", "zinbi")),
 
         spsspkg.Template("METHOD",      subc = "OPTIONS", ktype = "str", var = "method",
                          vallist = list("rs", "cg", "mixed")),
@@ -201,6 +209,11 @@ gamlssWorker <- function(dependent = NULL,
                                    conditionMessage(e)))
                   })
 
+    # Surface non-convergence before the (message-quieted) output block.
+    if (!isTRUE(m$converged))
+        warning(gtxt("The GAMLSS fit did not converge in the allotted iterations; ",
+                     "increase NCYC or try a different METHOD. Results are tentative."))
+
     # ---- Output (message stream quieted; see gamlss.quiet) -----------
     gamlss.quiet({
         spsspkg.StartProcedure(gtxt("GAMLSS Regression"), "STATS GAMLSS")
@@ -213,9 +226,14 @@ gamlssWorker <- function(dependent = NULL,
             spsspivottable.Display(gamlss.fitTable(m, famObj),
                                    title = gtxt("Fit Statistics"),
                                    templateName = "GAMLSSFIT")
-        if (plotdiag)  try(plot(m), silent = TRUE)
-        if (plotworm)  try(wp(m), silent = TRUE)
-        if (plotterm)  try(term.plot(m, pages = 1), silent = TRUE)
+        if (plotdiag) {
+            spsspivottable.Display(gamlss.residTable(m),
+                                   title = gtxt("Residual Diagnostics"),
+                                   templateName = "GAMLSSRESID")
+            gamlss.plotQuiet(plot(m))
+        }
+        if (plotworm)  gamlss.plotQuiet(wp(m))
+        if (plotterm)  gamlss.plotQuiet(term.plot(m, pages = 1))
         if (plotcentiles) gamlss.tryCentiles(m, mu, dta)
 
         spsspkg.EndProcedure()
@@ -267,7 +285,7 @@ gamlss.fitTable <- function(m, famObj) {
                    collapse = ", ")
     data.frame(
         Statistic = c("Family", "Link functions", "N", "Global deviance",
-                      "AIC", "SBC (BIC)", "df (fit)", "R-squared"),
+                      "AIC", "SBC (BIC)", "df (fit)", "R-squared", "Converged"),
         Value = c(famObj$family[1], links, as.character(nobs(m)),
                   sprintf("%.4f", deviance(m)),
                   sprintf("%.4f", GAIC(m, k = 2)),
@@ -277,7 +295,24 @@ gamlss.fitTable <- function(m, famObj) {
                   if (isTRUE(all.equal(m$df.fit, round(m$df.fit))))
                       as.character(round(m$df.fit))
                   else sprintf("%.3f", m$df.fit),
-                  sprintf("%.6f", Rsq(m))),
+                  sprintf("%.6f", Rsq(m)),
+                  if (isTRUE(m$converged)) "Yes" else "No"),
+        stringsAsFactors = FALSE)
+}
+
+#-----------------------------------------------------------------------
+# Residual-diagnostics table (normalized quantile residuals). Matches the
+# moments base gamlss prints with plot(): variance and the skew/kurtosis
+# denominators use var() (n-1).
+#-----------------------------------------------------------------------
+gamlss.residTable <- function(m) {
+    r <- as.numeric(residuals(m)); rb <- mean(r); v <- stats::var(r)
+    data.frame(
+        Statistic = c("Mean", "Variance", "Coef. of skewness",
+                      "Coef. of kurtosis", "Filliben correlation"),
+        Value = round(c(rb, v, mean((r - rb)^3) / v^1.5,
+                        mean((r - rb)^4) / v^2,
+                        stats::cor(sort(r), stats::qnorm(stats::ppoints(length(r))))), 6),
         stringsAsFactors = FALSE)
 }
 
@@ -287,7 +322,7 @@ gamlss.fitTable <- function(m, famObj) {
 gamlss.tryCentiles <- function(m, mu, dta) {
     cont <- mu[vapply(mu, function(v) is.numeric(dta[[v]]), logical(1))]
     if (length(cont) == 1L)
-        try(centiles(m, xvar = dta[[cont]]), silent = TRUE)
+        gamlss.plotQuiet(centiles(m, xvar = dta[[cont]]))
     else
         warning(gtxt("CENTILES needs exactly one continuous MU predictor; skipped."))
 }

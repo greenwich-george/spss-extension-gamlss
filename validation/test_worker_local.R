@@ -86,5 +86,30 @@ smoke("GA + factor predictor (rent loc)", {
     stopifnot(all(c("loc2", "loc3") %in% TABLES[["Parameter Estimates"]]$Term))
 })
 
+# ---- Residual diagnostics table (from the ex1 GA model) + convergence -
+cat("\n---- residual diagnostics + convergence ----\n")
+rt <- gamlss.residTable(m)
+getr <- function(s) rt$Value[rt$Statistic == s]
+chk("resid mean",     getr("Mean"),                  0.000647, 1e-4)
+chk("resid variance", getr("Variance"),              1.000716, 1e-4)
+chk("resid skewness", getr("Coef. of skewness"),    -0.134351, 1e-3)
+chk("resid kurtosis", getr("Coef. of kurtosis"),     3.214459, 1e-3)
+chk("resid Filliben", getr("Filliben correlation"),  0.999019, 1e-5)
+if (identical(getf("Converged"), "Yes")) cat("  [PASS] converged = Yes\n") else {
+    cat("  [FAIL] converged\n"); FAILED <- TRUE }
+
+# ---- New families reproduce a raw-R reference deviance ----------------
+cat("\n---- new families ----\n")
+famchk <- function(label, dep, mu, smooth, family, dset, refdev) {
+    DSET <<- dset
+    mm <- gamlssWorker(dep, mu = mu, musmooth = smooth, family = family, plotdiag = FALSE)
+    chk(label, deviance(mm), refdev, 1e-3)
+}
+famchk("LOGNO (rent)",  "R", c("Fl", "A"),  "NONE", "LOGNO", "rent", 28078.23)
+famchk("WEI (rent)",    "R", c("Fl", "A"),  "NONE", "WEI",   "rent", 28048.89)
+famchk("TF (rent)",     "R", c("Fl", "A"),  "NONE", "TF",    "rent", 28268.35)
+famchk("ZIP (aids)",    "y", c("x", "qrt"), "PB",   "ZIP",   "aids",   375.93)
+famchk("ZINBI (aids)",  "y", c("x", "qrt"), "PB",   "ZINBI", "aids",   492.63)
+
 cat(if (FAILED) "\nRESULT: FAIL\n" else "\nRESULT: PASS\n")
 quit(status = if (FAILED) 1 else 0)

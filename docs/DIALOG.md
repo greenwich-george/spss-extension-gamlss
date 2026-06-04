@@ -84,12 +84,17 @@ SPSS pattern).
 | Gamma | `GA` |
 | Inverse Gaussian | `IG` |
 | Logistic | `LO` |
+| Log-normal | `LOGNO` |
+| Weibull | `WEI` |
+| t-family | `TF` |
 | Box-Cox Cole-Green (3-param) | `BCCG` |
 | Box-Cox t (4-param) | `BCT` |
 | Box-Cox power exp. (4-param) | `BCPE` |
 | Poisson | `PO` |
 | Negative binomial I | `NBI` |
 | Negative binomial II | `NBII` |
+| Zero-inflated Poisson | `ZIP` |
+| Zero-inflated neg. binomial | `ZINBI` |
 
 **Method (`METHOD`)**: Rigby-Stasinopoulos → `RS` (default); Cole-Green → `CG`; Mixed → `MIXED`.
 
