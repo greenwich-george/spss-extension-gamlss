@@ -7,7 +7,7 @@
 # It does NOT exercise the SPSS plumbing (parsing, Viewer rendering) -- only
 # that gamlssWorker() builds formulas, fits gamlss, and tabulates correctly.
 
-try(.libPaths("~/Rlib"), silent = TRUE)
+try(.libPaths(c("~/Rlib", .libPaths())), silent = TRUE)
 suppressMessages(library(gamlss))
 
 # ---- Mock the SPSS R API in the global environment --------------------

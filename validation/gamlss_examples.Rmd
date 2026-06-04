@@ -6,7 +6,7 @@ output: html_document
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
 ## Use the project user library when run in WSL; harmless elsewhere.
-try(.libPaths("~/Rlib"), silent = TRUE)
+try(.libPaths(c("~/Rlib", .libPaths())), silent = TRUE)
 library(gamlss)
 ```
 
