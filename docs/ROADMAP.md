@@ -64,7 +64,7 @@ In scope for v1:
 | ✅ 1 — Spike | Worker logic in `BEGIN PROGRAM R` for one example (rent/GA); prove data→gamlss→Viewer round-trip matches R. |
 | ✅ 2 — Extension | `STATS_GAMLSS.xml` + `.R` with full MVP keyword set; package + install. |
 | ✅ 3 — Validate | All four examples reproduced in SPSS (Tier A 15/15 + Tier B PASS, R 4.4.1); see `validation/windows/results/`. |
-| 4 — Dialog | Build `STATS_GAMLSS.spd`; verify generated syntax matches. |
+| 4 — Dialog | Build `STATS_GAMLSS.spd` per `docs/dialog_spec.md`; verify generated syntax matches. |
 | 5 — Ship | README/install docs, license, release `.spe`. |
 
 ## Validation harness
