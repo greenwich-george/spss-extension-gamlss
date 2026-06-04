@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project status
 
-Phases 0–2 done. The `STATS GAMLSS` command source exists in `src/` (`STATS_GAMLSS.xml` + `STATS_GAMLSS.R`) and its worker logic is **unit-tested in WSL** against the R reference (`validation/test_worker_local.R`, all green). Not yet run inside SPSS — that's the Windows closed-loop (build the `.spe`, install, fill the SPSS column in `validation/compare.md`). `docs/ROADMAP.md` is the source of truth for scope and phasing; keep it and this file in sync. Pending: Phase 3 (validate in SPSS), Phase 4 (custom dialog), Phase 5 (ship).
+Phases 0–3 done — **MVP validated end to end.** The `STATS GAMLSS` command (`src/STATS_GAMLSS.xml` + `STATS_GAMLSS.R`) is unit-tested in WSL (`validation/test_worker_local.R`) and **confirmed on Windows SPSS** (R 4.4.1, gamlss 5.5.0): Tier A (real `.sav` marshalling) 15/15, and Tier B (installed command) reproduces the R reference for all four examples with all plots rendering — evidence in `validation/windows/results/tierB_viewer.pdf` and `validation/compare.md`. `docs/ROADMAP.md` is the source of truth for scope and phasing; keep it and this file in sync. Pending: Phase 4 (custom dialog), Phase 5 (ship); plus minor cosmetic follow-ups in `validation/windows/results/tierB_notes.md`.
 
 ## Goal
 
