@@ -4,11 +4,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project status
 
-Phases 0–3 done — **MVP validated end to end.** The `STATS GAMLSS` command (`src/STATS_GAMLSS.xml` + `STATS_GAMLSS.R`) is unit-tested in WSL (`validation/test_worker_local.R`) and **confirmed on Windows SPSS** (R 4.4.1, gamlss 5.5.0): Tier A (real `.sav` marshalling) 15/15, and Tier B (installed command) reproduces the R reference for all four examples with all plots rendering — evidence in `validation/windows/results/tierB_viewer.pdf` and `validation/COMPARE.md`. `docs/ROADMAP.md` is the source of truth for scope and phasing; keep it and this file in sync. Pending: Phase 4 (custom dialog), Phase 5 (ship); plus minor cosmetic follow-ups in `validation/windows/results/TIERB_NOTES.md`.
+Phases 0–3 done — **MVP validated end to end.** The `STATS GAMLSS` command (`src/STATS_GAMLSS.xml` + `STATS_GAMLSS.R`) is unit-tested in WSL (`validation/test_worker_local.R`) and **confirmed on Windows SPSS** (R 4.4.1, gamlss 5.5.0): Tier A (real `.sav` marshalling) 15/15, and Tier B (installed command) reproduces the R reference for all four examples with all plots rendering — evidence in `validation/windows/results/tierB_viewer.pdf` and `validation/COMPARE.md`. `docs/ROADMAP.md` is the source of truth for scope and phasing; keep it and this file in sync. The custom dialog (formerly Phase 4) is **deferred/parked** — the command is fully usable via syntax. Remaining: Phase 5 (package a release `.spe`); plus minor cosmetic follow-ups in `validation/windows/results/TIERB_NOTES.md`.
 
 ## Goal
 
-Build an IBM SPSS Statistics **extension command** (`STATS GAMLSS`) that wraps the R [`gamlss`](https://github.com/gamlss-dev/gamlss) package so an SPSS user can fit a GAMLSS regression (Generalized Additive Models for Location, Scale and Shape) against the active SPSS dataset — no R knowledge required. v1 is a **curated MVP** (common families, all four modelable parameters, linear + `pb()` terms), **syntax-first** with a custom dialog to follow.
+Build an IBM SPSS Statistics **extension command** (`STATS GAMLSS`) that wraps the R [`gamlss`](https://github.com/gamlss-dev/gamlss) package so an SPSS user can fit a GAMLSS regression (Generalized Additive Models for Location, Scale and Shape) against the active SPSS dataset — no R knowledge required. v1 is a **curated MVP** (common families, all four modelable parameters, linear + `pb()` terms), **syntax-driven**; an optional custom dialog is deferred.
 
 ## Architecture (planned)
 

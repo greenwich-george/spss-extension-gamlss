@@ -1,4 +1,9 @@
-# Custom dialog build spec (Phase 4)
+# Custom dialog build spec
+
+> **Status: deferred / parked.** The `STATS GAMLSS` command is fully usable via
+> command syntax ([USAGE.md](USAGE.md)); a point-and-click dialog is an optional
+> enhancement, not currently planned. This spec is kept ready for whenever it's
+> picked up.
 
 A point-and-click dialog for `STATS GAMLSS`, built in SPSS's **Custom Dialog
 Builder for Extensions** (Windows GUI). This is a checklist + control→keyword
