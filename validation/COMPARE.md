@@ -49,6 +49,13 @@ visually equivalent.
 
 (sigma is constant; fitted sigma = exp(-0.9280759) = 0.3953136.)
 
+> **Note on standard errors:** the `Std. Error` / `t` / `p` columns come from
+> gamlss's numerical Hessian and are **platform-sensitive** — the same fit gives
+> intercept SE ≈ 0.52 (WSL R), 0.54 (SPSS R), 0.57 (CI). The reproducible
+> quantities are the **point estimates, deviance, AIC/SBC, and residual
+> moments**; SE magnitudes can differ by environment. The `✓` marks confirm the
+> **estimates** match.
+
 ### Residual diagnostics (normalized quantile residuals)
 
 | Quantity              | R reference | SPSS  |
