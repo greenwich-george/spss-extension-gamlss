@@ -35,7 +35,7 @@ Thanks for your interest in `spss-extension-gamlss`.
 - **Worker unit test (R, no SPSS):** `Rscript validation/test_worker_local.R` —
   mocks the SPSS R API and checks the worker reproduces the reference values in
   [`validation/COMPARE.md`](validation/COMPARE.md). Run after any change to
-  `src/STATS_GAMLSS.R`.
+  `src/STATS_GAMLSS.R`. CI (`.github/workflows/ci.yml`) runs it on every push/PR.
 - **SPSS round-trip:** the Tier A / Tier B scripts in `validation/` and
   `validation/windows/`, per [docs/TESTING.md](docs/TESTING.md). Push results to
   a branch for review.
