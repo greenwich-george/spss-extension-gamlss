@@ -64,7 +64,7 @@ In scope for v1:
 | ✅ 1 — Spike | Worker logic in `BEGIN PROGRAM R` for one example (rent/GA); prove data→gamlss→Viewer round-trip matches R. |
 | ✅ 2 — Extension | `STATS_GAMLSS.xml` + `.R` with full MVP keyword set; package + install. |
 | ✅ 3 — Validate | All four examples reproduced in SPSS (Tier A 15/15 + Tier B PASS, R 4.4.1); see `validation/windows/results/`. |
-| 5 — Ship | README/install docs, license, release `.spe`. (docs done; release `.spe` remaining.) |
+| ✅ 5 — Ship | Docs, Apache-2.0 license, CI, and the **v1.0.0** release with a built `.spe`. |
 | ⏸️ Deferred — Dialog | Build `STATS_GAMLSS.spd` per `docs/DIALOG.md`. Optional; the command is fully usable via syntax. Parked. |
 
 ## Validation harness
