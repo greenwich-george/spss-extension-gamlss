@@ -84,60 +84,83 @@ visually equivalent):
 
 ## Post-MVP backlog
 
-Deferred from v1 on purpose. Revisit **only after the MVP is built and the four
-validation examples reproduce R.** Roughly priority-ordered within each theme.
+Deferred from v1 on purpose. Each item is tagged with a rough effort estimate
+in person-days — **including** the full loop (R reference + worker unit test +
+SPSS round-trip), which dominates the cost; coding alone is less. `S` ≤1 d,
+`M` 1–2 d, `L` 2+ d.
+
+The MVP's design makes some of this cheap: the worker resolves families
+**dynamically** (`get(family)()`, `famObj$nopar`), so new families are a
+one-line list change gated only by validation. Smoothers are the opposite —
+`gamlss.buildTerms()` only knows `pb()`, so each new smoother is a small code
+addition.
+
+### Milestones & suggested ordering (cheap-high-value first)
+
+**Milestone — "Broad" (the originally-scoped broad option, ≈ 1 week)**
+1. **More families** `[S–M ~1.5–2 d]` — extend the `DIST` value list; cost is
+   validating each reproduces R. A few need care (zero-inflated, response-constrained).
+2. **Raw-formula passthrough** `[M ~1–1.5 d]` — *highest leverage per day*:
+   one escape hatch unlocks interactions, `I(x^2)`, and any family/term.
+3. **More smoothers** `cs`/`lo`/`fp`/`poly` `[M ~1.5 d]`, then `gamlss.add`
+   `ga`/`ba` (extra dependency) `[S ~1 d]`.
+4. **Weights & offsets** `[S ~0.5 d]`.
+
+**Milestone — Feature-complete (the remainder, ≈ 3–4 weeks total)** — pull from
+the themed list below as needed; much of it is specialist and worth doing only
+when someone needs it.
 
 ### Model specification
-- **Raw-formula passthrough** — let advanced users type an R formula / family
-  string passed straight to `gamlss()` (an "expert mode" escape hatch).
-- **Per-term smoother control** — choose the smoother per term, not just a
-  per-parameter `SMOOTH` toggle.
-- **More smoothers** — `cs()` (cubic splines), `lo()` (loess), `fp()`
-  (fractional polynomials), and `gamlss.add` terms `ga()`/`ba()` (mgcv),
-  `tr()` (trees), `nn()` (neural nets).
-- **Random / mixed effects** — `random()` / `re()` grouping terms.
-- **Weights & offsets** — observation weights and offset terms.
+- **Raw-formula passthrough** `[M ~1–1.5 d]` — *Broad #2.* Expert-mode escape
+  hatch straight to `gamlss()`.
+- **More smoothers** `[M ~1.5 d + S ~1 d]` — *Broad #3.* `cs`/`lo`/`fp`/`poly`,
+  then `ga`/`ba`/`tr`/`nn` via `gamlss.add`.
+- **Weights & offsets** `[S ~0.5 d]` — *Broad #4.*
+- **Per-term smoother control** `[M–L ~1.5–2 d]` — choose the smoother per term;
+  small syntax redesign.
+- **Random / mixed effects** `[M ~1–1.5 d]` — `random()` / `re()` grouping terms.
 
 ### Distributions
-- **Full family catalogue** — expose more of `gamlss.dist`'s 100+ families
-  (zero-inflated/adjusted counts ZIP/ZANBI, truncated, censored/survival,
-  mixtures), with guidance on parameter counts and links.
-- **Custom link functions** per parameter.
+- **Full family catalogue** `[S–M ~1.5–2 d]` — *Broad #1.* Add the next ~20–30
+  common `gamlss.dist` families (ZIP/ZANBI, TF, GG, LOGNO, WEI, …); near-free
+  code, validation-bound.
+- **Custom link functions** per parameter `[M ~1–2 d]`.
 
 ### Prediction & growth references
-- **Predict on a new/held-out dataset** — `predict()` / `predictAll()` against a
+- **Centile tables & `centiles.pred()`** `[M ~1 d]` — tabular centiles at
+  user-specified x-values (today only the curve is drawn); plus `centiles.fan()`.
+- **Automated LMS** `[M ~1 d]` — `lms()` one-call fitting + z-score/SDS save.
+- **Predict on a new/held-out dataset** `[L ~2 d]` — `predictAll()` against a
   second SPSS dataset; write predicted mu/sigma/nu/tau back.
-- **Centile tables & `centiles.pred()`** — tabular centile output and centiles
-  at user-specified x-values, plus `centiles.fan()` fan charts.
-- **Automated LMS** — `lms()` one-call growth-reference fitting and z-score /
-  SDS conversion saved back to the dataset.
 
 ### Model selection & inference
-- **Stepwise / search** — `stepGAIC()`, `find.hyper()` for term and
-  hyper-parameter selection.
-- **Multi-model comparison table** — fit several models and emit a GAIC/BIC
-  comparison pivot table across them.
-- **Richer inference** — confidence intervals, `vcov`, robust standard errors,
-  bootstrap.
+- **Multi-model comparison table** `[M ~1 d]` — fit several models, emit a
+  GAIC/BIC comparison pivot table.
+- **Stepwise / search** `[M ~1–1.5 d]` — `stepGAIC()`, `find.hyper()`.
+- **Richer inference** `[M ~1 d]` — confidence intervals, robust SEs, bootstrap.
 
 ### Output & UX
-- **`gamlss.ggplots` backend** — modern ggplot2-based diagnostics as an option.
-- **Partial-residual term plots** and configurable plot sizing/themes.
-- **Persist the fitted model object** for reuse across procedures.
-- **Internationalization** — translated output strings beyond English.
+- **Suppress/format gamlss text dumps** `[S ~0.5 d]` — the residual-summary /
+  "% below centile" console output (a TIERB_NOTES follow-up).
+- **`gamlss.ggplots` backend** `[M ~1–1.5 d]` — ggplot2-based diagnostics.
+- **Partial-residual term plots** & configurable plot sizing `[S ~0.5 d]`.
+- **Persist the fitted model object** for reuse `[M ~1 d]`.
+- **Internationalization** `[M ~1–2 d]` — real translations (`gtxt` is stubbed);
+  mostly mechanical.
 
 ### Robustness & data handling
-- **Better missing-data handling** — pairwise / multiple-imputation aware paths
-  beyond listwise.
-- **Convergence diagnostics surfaced** — iteration history, restart strategies,
-  clearer non-convergence guidance.
+- **SAVE → active dataset** `[M ~1–1.5 d]` — append columns to the active
+  dataset instead of a new keyed dataset (the fiddly append API).
+- **Better missing-data handling** `[M–L ~1–2 d]` — pairwise / MI-aware.
+- **Convergence diagnostics surfaced** `[S ~0.5–1 d]` — iteration history,
+  restart strategies, clearer guidance.
 
 ### Engineering / distribution
-- **Automated tests + CI** — headless R checks of the worker logic and a
-  golden-output comparison harness run in CI.
-- **Wider SPSS-version support** — validate on SPSS 28 (external R config).
-- **Public distribution** — GitHub release of the `.spe` and submission to the
-  IBM SPSS extension hub.
+- **Automated tests + CI** `[M ~1 d]` — run the worker unit test + golden-output
+  comparison headlessly in CI.
+- **Wider SPSS-version support** `[M ~1 d]` — validate on SPSS 28 (external R).
+- **Public distribution** `[S ~0.5 d]` — GitHub release of the `.spe`; optional
+  submission to the IBM SPSS extension hub.
 
 ---
 
