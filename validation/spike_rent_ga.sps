@@ -3,12 +3,12 @@
 *
 * Purpose: prove the data -> gamlss -> SPSS Viewer round-trip on ONE
 * hardcoded model, and confirm SPSS reproduces the R reference numbers
-* recorded in validation/compare.md. This BEGIN PROGRAM R block is a
+* recorded in validation/COMPARE.md. This BEGIN PROGRAM R block is a
 * stand-in for the future STATS GAMLSS worker (src/STATS_GAMLSS.R): it
 * reads the ACTIVE dataset, fits gamlss(), and emits pivot tables + the
 * residual-diagnostic plot.
 *
-* PREREQUISITES (see docs/install.md):
+* PREREQUISITES (see docs/INSTALL.md):
 *   - SPSS Statistics 29/30 with the Integration Plug-in for R.
 *   - gamlss installed into SPSS's bundled R (one-time).
 *
@@ -23,7 +23,7 @@ DATASET NAME rent.
 * ---- 2. Fit GAMLSS on the ACTIVE dataset and show results ----------.
 BEGIN PROGRAM R.
 if (!requireNamespace("gamlss", quietly = TRUE))
-  stop("gamlss is not installed in SPSS's R. See docs/install.md.")
+  stop("gamlss is not installed in SPSS's R. See docs/INSTALL.md.")
 suppressMessages(library(gamlss))
 
 ## Pull the active dataset (mirrors the future worker's data read).

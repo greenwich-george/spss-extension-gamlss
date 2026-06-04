@@ -33,7 +33,7 @@ source("src/STATS_GAMLSS.R")
 m <- gamlssWorker(dependent = "R", mu = c("Fl", "A"), family = "GA",
                   plotdiag = FALSE, savefitted = "mu_fit", saveresid = "resid")
 
-# ---- Assertions vs Phase-1 reference (validation/compare.md) ----------
+# ---- Assertions vs Phase-1 reference (validation/COMPARE.md) ----------
 coef <- TABLES[["Parameter Estimates"]]
 fit  <- TABLES[["Fit Statistics"]]
 getc <- function(par, term, col)

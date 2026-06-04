@@ -1,11 +1,11 @@
 * =====================================================================
 * Validation suite -- the four reproducibility examples run through the
 * installed STATS GAMLSS command. Compare the Viewer output against the
-* R reference in validation/compare.md (the "_TBD_" columns).
+* R reference in validation/COMPARE.md (the "_TBD_" columns).
 *
 * PREREQUISITES:
-*   - STATS GAMLSS extension installed (see docs/extension.md).
-*   - gamlss installed in SPSS's R (see docs/install.md).
+*   - STATS GAMLSS extension installed (see docs/INSTALL.md).
+*   - gamlss installed in SPSS's R (see docs/INSTALL.md).
 *   - Edit ▸ Replace every <<REPO>> with your clone path (forward
 *     slashes), e.g. C:/Users/george/spss-extension-gamlss
 * =====================================================================.

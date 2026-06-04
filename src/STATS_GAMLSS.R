@@ -1,6 +1,9 @@
 #/***********************************************************************
 # * STATS GAMLSS -- IBM SPSS Statistics extension command.
 # *
+# * Copyright 2026 George. Licensed under the Apache License, Version 2.0.
+# * See the LICENSE file at the repository root.
+# *
 # * Fits a GAMLSS (Generalized Additive Models for Location, Scale and
 # * Shape) model with the R gamlss package against the active SPSS
 # * dataset, and returns parameter estimates, fit statistics, and
@@ -116,7 +119,7 @@ gamlssWorker <- function(dependent = NULL,
                          savedataset = "GAMLSS_SAVE") {
 
     if (!requireNamespace("gamlss", quietly = TRUE))
-        stop(gtxt("The R package 'gamlss' is not installed in SPSS's R. See docs/install.md."))
+        stop(gtxt("The R package 'gamlss' is not installed in SPSS's R. See docs/INSTALL.md."))
     suppressMessages(library(gamlss))
 
     # SPSS delivers keyword values in lower case; normalise to the case the
