@@ -1,0 +1,16 @@
+title: STATS GAMLSS for SPSS
+description: >-
+  Run R's gamlss — Generalized Additive Models for Location, Scale and Shape —
+  inside IBM SPSS Statistics.
+theme: jekyll-theme-cayman
+
+# Only index.md is a rendered site page; the rest are repo docs linked from it
+# (and render fine on github.com).
+exclude:
+  - templates/
+  - ROADMAP.md
+  - DIALOG.md
+  - TESTING.md
+  - README.md
+  - INSTALL.md
+  - USAGE.md
