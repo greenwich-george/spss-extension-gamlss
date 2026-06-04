@@ -10,7 +10,12 @@ Phases 0–3 done — **MVP validated end to end.** The `STATS GAMLSS` command (
 
 Build an IBM SPSS Statistics **extension command** (`STATS GAMLSS`) that wraps the R [`gamlss`](https://github.com/gamlss-dev/gamlss) package so an SPSS user can fit a GAMLSS regression (Generalized Additive Models for Location, Scale and Shape) against the active SPSS dataset — no R knowledge required. v1 is a **curated MVP** (common families, all four modelable parameters, linear + `pb()` terms), **syntax-driven**; an optional custom dialog is deferred.
 
-## Architecture (planned)
+## Architecture
+
+For the full internals — control flow, the function map, the hard-won gotchas
+(keyword casing, gamlss method/data scoping, platform-sensitive SEs, stream
+suppression), and how-to-extend recipes — see **`docs/ARCHITECTURE.md`**. The
+high-level shape:
 
 An R-based SPSS extension is **pure R — no Python orchestration needed**. SPSS parses the command from an XML spec and dispatches parsed arguments to an R `Run(args)` function. Three coupled artifacts (their command/keyword names MUST stay in sync or SPSS fails opaquely):
 

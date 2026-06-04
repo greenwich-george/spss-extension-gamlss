@@ -23,7 +23,11 @@ Thanks for your interest in `spss-extension-gamlss`.
 
 1. Branch off `main` (`feat-…`, `fix-…`, `docs-…`); don't commit to `main`.
 2. Make the change. The single source of behaviour is `src/STATS_GAMLSS.R`; the
-   keyword names there must stay in sync with `src/STATS_GAMLSS.xml`.
+   keyword names there must stay in sync with `src/STATS_GAMLSS.xml`. **Read
+   [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) first** — it covers the internals,
+   the non-obvious gotchas (keyword casing, gamlss scoping, platform-sensitive
+   SEs), and how-to-extend recipes. Cutting a release? See
+   [docs/RELEASING.md](docs/RELEASING.md).
 3. **Test** (see below).
 4. Open a PR. Follow the commit and PR conventions in
    [docs/templates/](docs/templates) — Conventional Commits, no coding-agent
