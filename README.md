@@ -1,5 +1,6 @@
 # spss-extension-gamlss
 
+[![CI](https://github.com/greenwich-george/spss-extension-gamlss/actions/workflows/ci.yml/badge.svg)](https://github.com/greenwich-george/spss-extension-gamlss/actions/workflows/ci.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
 An IBM SPSS Statistics extension that brings the R [`gamlss`](https://www.gamlss.com/)
