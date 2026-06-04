@@ -53,7 +53,7 @@ If a release `STATS_GAMLSS.spe` is available, install it via
 1. *Extensions ▸ Create Extension Bundle…*
 2. Name `STATS GAMLSS`; add a version, summary, and author.
 3. **Required files:** `src/STATS_GAMLSS.xml` and `src/STATS_GAMLSS.R`
-   (plus `dialog/STATS_GAMLSS.spd` once it exists).
+   (plus the optional `dialog/STATS_GAMLSS.spd`, if you've built one).
 4. **Required R packages:** `gamlss`.
 5. Save as `dist/STATS_GAMLSS.spe`, then *Install Local Extension Bundle…*.
 

@@ -17,8 +17,9 @@ overdispersed counts, and more.
 **MVP complete and validated end-to-end.** The command reproduces R `gamlss`
 results exactly across four reference analyses (distributional regression,
 growth centiles, count models, model comparison), confirmed in SPSS on Windows
-(see [`validation/`](validation)). A point-and-click dialog (Phase 4) and a
-packaged release (Phase 5) are in progress — see [docs/ROADMAP.md](docs/ROADMAP.md).
+(see [`validation/`](validation)). It is driven by command syntax; a
+point-and-click dialog is a deferred, optional enhancement. The remaining step
+is a packaged release — see [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Features
 
