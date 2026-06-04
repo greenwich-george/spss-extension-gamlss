@@ -15,6 +15,18 @@
 
 gtxt <- function(s) s        # i18n stub (kept for parity with STATS_* extensions)
 
+# Evaluate `expr` with the R message stream (stderr) diverted to a temp file,
+# so gamlss's internal, non-fatal "Error in solve.default(oout$hessian)" noise
+# for additive (pb) models does not surface in the SPSS Viewer log. Only one
+# message sink may be active at a time, so this is used at a single level
+# (around the worker's output block), never nested.
+gamlss.quiet <- function(expr) {
+    mt <- tempfile(); mc <- file(mt, open = "wt")
+    sink(mc, type = "message")
+    on.exit({ sink(type = "message"); close(mc); unlink(mt) }, add = TRUE)
+    force(expr)
+}
+
 #-----------------------------------------------------------------------
 # Entry point called by SPSS.
 #-----------------------------------------------------------------------
@@ -176,23 +188,25 @@ gamlssWorker <- function(dependent = NULL,
                                    conditionMessage(e)))
                   })
 
-    # ---- Output ------------------------------------------------------
-    spsspkg.StartProcedure(gtxt("GAMLSS Regression"), "STATS GAMLSS")
+    # ---- Output (message stream quieted; see gamlss.quiet) -----------
+    gamlss.quiet({
+        spsspkg.StartProcedure(gtxt("GAMLSS Regression"), "STATS GAMLSS")
 
-    if (prtsummary)
-        spsspivottable.Display(gamlss.coefTable(m),
-                               title = gtxt("Parameter Estimates"),
-                               templateName = "GAMLSSCOEF")
-    if (prtfitstats)
-        spsspivottable.Display(gamlss.fitTable(m, famObj),
-                               title = gtxt("Fit Statistics"),
-                               templateName = "GAMLSSFIT")
-    if (plotdiag)  try(plot(m), silent = TRUE)
-    if (plotworm)  try(wp(m), silent = TRUE)
-    if (plotterm)  try(term.plot(m, pages = 1), silent = TRUE)
-    if (plotcentiles) gamlss.tryCentiles(m, mu, dta)
+        if (prtsummary)
+            spsspivottable.Display(gamlss.coefTable(m),
+                                   title = gtxt("Parameter Estimates"),
+                                   templateName = "GAMLSSCOEF")
+        if (prtfitstats)
+            spsspivottable.Display(gamlss.fitTable(m, famObj),
+                                   title = gtxt("Fit Statistics"),
+                                   templateName = "GAMLSSFIT")
+        if (plotdiag)  try(plot(m), silent = TRUE)
+        if (plotworm)  try(wp(m), silent = TRUE)
+        if (plotterm)  try(term.plot(m, pages = 1), silent = TRUE)
+        if (plotcentiles) gamlss.tryCentiles(m, mu, dta)
 
-    spsspkg.EndProcedure()
+        spsspkg.EndProcedure()
+    })
 
     # ---- Save (must run OUTSIDE the procedure block) -----------------
     if (!is.null(savefitted) || !is.null(saveresid))
@@ -213,9 +227,10 @@ gamlss.coefTable <- function(m) {
                    Estimate = unname(est), row.names = NULL,
                    stringsAsFactors = FALSE)
     }))
-    # SEs from vcov() (same order as the concatenated coefs). With pb()/
-    # additive terms gamlss's vcov can warn or fail; fall back to NA SEs so
-    # the estimates table still renders rather than aborting the command.
+    # SEs from vcov() (same order as the concatenated coefs); fall back to NA
+    # for additive models whose Hessian is singular. The gamlss-internal
+    # "Error in solve.default" stderr noise this can emit is swallowed at the
+    # output-block level by gamlss.quiet() (see gamlssWorker).
     se <- tryCatch(suppressWarnings(as.numeric(sqrt(diag(vcov(m))))),
                    error = function(e) NA_real_)
     if (length(se) != nrow(rows)) se <- rep(NA_real_, nrow(rows))
