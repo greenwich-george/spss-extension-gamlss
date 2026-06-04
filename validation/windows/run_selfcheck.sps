@@ -4,7 +4,7 @@
 * It reads each .sav through SPSS's R, fits via the STATS GAMLSS worker,
 * and writes validation/windows/results/selfcheck_results.csv comparing
 * deviance/AIC/SBC to the locked R reference. NO extension install needed
-* -- only gamlss in SPSS's R (see docs/install.md).
+* -- only gamlss in SPSS's R (see docs/INSTALL.md).
 *
 * >>> BEFORE RUNNING: Edit ▸ Replace, replace EVERY <<REPO>> with your
 * >>> clone path using FORWARD slashes, e.g.

@@ -14,7 +14,7 @@ visually equivalent.
 > All four examples run through the installed `STATS GAMLSS` command reproduce
 > the R reference Fit Statistics and coefficients to the displayed precision,
 > and all plots (4-panel diagnostic, worm, centile curves) render. Evidence:
-> `validation/windows/results/tierB_viewer.pdf` + `tierB_notes.md`. `✓` below
+> `validation/windows/results/tierB_viewer.pdf` + `TIERB_NOTES.md`. `✓` below
 > marks a value confirmed in the SPSS Viewer. (Centile *numeric* values are
 > validated indirectly: the command draws centile curves rather than tabulating
 > them, but the identical fit guarantees identical centiles.)

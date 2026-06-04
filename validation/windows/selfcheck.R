@@ -5,7 +5,7 @@
 # API (spssdata.GetDataFromSPSS) and fitting via the actual worker -- but
 # captures the worker's output tables instead of sending them to the
 # Viewer, and compares deviance/AIC/SBC to the locked R reference in
-# validation/compare.md. Writes validation/windows/results/
+# validation/COMPARE.md. Writes validation/windows/results/
 # selfcheck_results.csv (expected vs actual vs pass) for pushing back.
 #
 # Requires only: gamlss installed in SPSS's R. No extension install.
@@ -26,7 +26,7 @@ spssdata.SetDataToSPSS              <- function(...) invisible(NULL)
 
 source(file.path(REPO, "src", "STATS_GAMLSS.R"))
 
-# ---- Locked R reference (validation/compare.md) ----------------------
+# ---- Locked R reference (validation/COMPARE.md) ----------------------
 .EXPECT <- list(
   ex1_rent_GA    = c(deviance = 27988.2040, AIC = 27996.2040, SBC = 28018.5452),
   ex2_abdom_BCT  = c(deviance =  4770.9932, AIC =  4794.5165, SBC =  4846.4259),

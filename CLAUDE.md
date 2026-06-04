@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project status
 
-Phases 0–3 done — **MVP validated end to end.** The `STATS GAMLSS` command (`src/STATS_GAMLSS.xml` + `STATS_GAMLSS.R`) is unit-tested in WSL (`validation/test_worker_local.R`) and **confirmed on Windows SPSS** (R 4.4.1, gamlss 5.5.0): Tier A (real `.sav` marshalling) 15/15, and Tier B (installed command) reproduces the R reference for all four examples with all plots rendering — evidence in `validation/windows/results/tierB_viewer.pdf` and `validation/compare.md`. `docs/ROADMAP.md` is the source of truth for scope and phasing; keep it and this file in sync. Pending: Phase 4 (custom dialog), Phase 5 (ship); plus minor cosmetic follow-ups in `validation/windows/results/tierB_notes.md`.
+Phases 0–3 done — **MVP validated end to end.** The `STATS GAMLSS` command (`src/STATS_GAMLSS.xml` + `STATS_GAMLSS.R`) is unit-tested in WSL (`validation/test_worker_local.R`) and **confirmed on Windows SPSS** (R 4.4.1, gamlss 5.5.0): Tier A (real `.sav` marshalling) 15/15, and Tier B (installed command) reproduces the R reference for all four examples with all plots rendering — evidence in `validation/windows/results/tierB_viewer.pdf` and `validation/COMPARE.md`. `docs/ROADMAP.md` is the source of truth for scope and phasing; keep it and this file in sync. Pending: Phase 4 (custom dialog), Phase 5 (ship); plus minor cosmetic follow-ups in `validation/windows/results/TIERB_NOTES.md`.
 
 ## Goal
 
@@ -36,23 +36,23 @@ on a Windows laptop that has SPSS + R but no Claude Code.** The user runs test
 scripts, which emit result files, and pushes them back to the repo (typically on
 a `windows-test-results` branch); Claude reviews them in WSL against the locked
 reference and fixes issues here. Never assume an SPSS test can be run from WSL —
-write a script for the user instead. Full protocol: `docs/testing.md`.
+write a script for the user instead. Full protocol: `docs/TESTING.md`.
 
 - **Tier A** (`validation/windows/run_selfcheck.sps` + `selfcheck.R`): runs the
   worker inside SPSS's R against the real `.sav` files and auto-writes
   `validation/windows/results/selfcheck_results.csv` (expected vs actual
   deviance/AIC/SBC). No extension install needed; objective pass/fail.
 - **Tier B** (`validation/stats_gamlss_examples.sps`): the installed command
-  end-to-end; visual Viewer checks recorded in `results/tierB_notes.md`.
+  end-to-end; visual Viewer checks recorded in `results/TIERB_NOTES.md`.
 - All SPSS scripts use a `<<REPO>>` placeholder the user find/replaces.
 
 ## Development workflow
 
 - **Worker unit test (WSL, no SPSS):** `Rscript validation/test_worker_local.R` mocks the SPSS R API (`spssdata.GetDataFromSPSS`, `spsspivottable.Display`, …) and runs `gamlssWorker()` against the rent reference + breadth smokes. Run this after any change to `src/STATS_GAMLSS.R`.
 - **Fast inner loop in SPSS (no packaging):** prototype worker logic inside `BEGIN PROGRAM R. ... END PROGRAM.` with hard-coded args against a loaded `.sav` — iterate without rebuilding the bundle.
-- **Bundle:** built with SPSS's *Extensions ▸ Create Extension Bundle* (records metadata + R deps), not a hand-made zip — see `docs/extension.md`. Output `dist/STATS_GAMLSS.spe`.
-- **Install/test:** *Extensions ▸ Install Local Extension Bundle*, then run the `STATS GAMLSS` syntax in `docs/extension.md` (Phase 3 will add `validation/stats_gamlss_examples.sps`).
-- **Reproducibility harness:** `validation/gamlss_examples.Rmd` runs the analyses in raw R; the `.sps` runs the same via `STATS GAMLSS` on identical `.sav`/`.csv` data; `validation/compare.md` records the side-by-side numbers/plots and tolerances. Four example types: simple distributional regression (`rent`/GA), growth/centiles (`abdom`/BCT), counts (`aids`/PO vs NBI), and model comparison/diagnostics (GAIC + worm plots).
+- **Install:** build the bundle (*Create Extension Bundle*) or load from `src/` via `SPSS_EXTENSIONS_PATH` — see `docs/INSTALL.md`. Command reference in `docs/USAGE.md`.
+- **Install/test:** install the extension, then run `validation/stats_gamlss_examples.sps`.
+- **Reproducibility harness:** `validation/gamlss_examples.Rmd` runs the analyses in raw R; the `.sps` runs the same via `STATS GAMLSS` on identical `.sav`/`.csv` data; `validation/COMPARE.md` records the side-by-side numbers/plots and tolerances. Four example types: simple distributional regression (`rent`/GA), growth/centiles (`abdom`/BCT), counts (`aids`/PO vs NBI), and model comparison/diagnostics (GAIC + worm plots).
 
 ## Version control conventions
 

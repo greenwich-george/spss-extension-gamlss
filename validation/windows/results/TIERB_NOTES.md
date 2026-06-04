@@ -5,9 +5,9 @@ Environment: SPSS on Windows · R in SPSS **4.4.1** · gamlss **5.5.0** · date 
 
 **Result: PASS.** `STATS GAMLSS` installed, parsed, and ran all four examples
 end to end. Every Fit-Statistics table matches the R reference in
-`compare.md` to the displayed precision, and all plots rendered.
+`COMPARE.md` to the displayed precision, and all plots rendered.
 
-| Example | Tables match compare.md? | Plots render? | Notes |
+| Example | Tables match COMPARE.md? | Plots render? | Notes |
 |---------|--------------------------|---------------|-------|
 | 1 rent / GA            | YES — dev 27988.2040, AIC 27996.2040, SBC 28018.5452; Fl .011, A .003 | YES | 4-panel diagnostic + worm plot |
 | 2 abdom / BCT centiles | YES — dev 4770.9932, AIC 4794.5165, SBC 4846.4259 | YES | 4-panel + worm + **centile curves**; SEs populated (vcov OK) |

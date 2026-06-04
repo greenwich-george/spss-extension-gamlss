@@ -9,14 +9,14 @@ repo. Claude then reviews them in WSL and fixes any issue against the verified
 R reference. You never edit code on Windows — only run scripts and push outputs.
 
 The R "truth" for all four examples is already locked in
-(`validation/compare.md`) and the worker reproduces it exactly in WSL. These
+(`validation/COMPARE.md`) and the worker reproduces it exactly in WSL. These
 tests confirm the parts WSL can't exercise: reading real `.sav` data through
 SPSS's R, the command's syntax parsing, and Viewer rendering.
 
 ## One-time Windows setup
 
 1. **Clone** the repo (or `git pull` if already cloned).
-2. **Install gamlss into SPSS's R** — open `docs/install.md` §1 in SPSS and run
+2. **Install gamlss into SPSS's R** — open `docs/INSTALL.md` §1 in SPSS and run
    that `BEGIN PROGRAM R` block once.
 
 ## Tier A — automated self-check (run this first)
@@ -47,26 +47,26 @@ Tests syntax parsing + Viewer tables/plots — best judged by eye.
 2. Open `validation/stats_gamlss_examples.sps`, do the same `<<REPO>>` replace,
    run all.
 3. For each example, compare the Viewer's **Parameter Estimates** / **Fit
-   Statistics** tables to the expected numbers in `validation/compare.md`, and
+   Statistics** tables to the expected numbers in `validation/COMPARE.md`, and
    the plots to `validation/output/*_R.png`.
 4. Export the Viewer output: **File ▸ Export ▸ PDF**, save as
    `validation/windows/results/tierB_viewer.pdf`.
-5. Record outcomes in `validation/windows/results/tierB_notes.md` (template is
-   already there) — fill the `_TBD_` columns of `compare.md` if you like, or
+5. Record outcomes in `validation/windows/results/TIERB_NOTES.md` (template is
+   already there) — fill the `_TBD_` columns of `COMPARE.md` if you like, or
    just note PASS / differences.
 
 ## Push the results back
 
 ```bash
 git checkout -b windows-test-results
-git add validation/windows/results validation/compare.md
+git add validation/windows/results validation/COMPARE.md
 git commit -m "test: windows round-trip results (tier A + tier B)"
 git push -u origin windows-test-results
 ```
 
 (Conventional Commits, no special trailer — see `docs/templates/`.) Then tell
 Claude in WSL "results are on `windows-test-results`"; it pulls, reviews, and
-either signs off the example in `compare.md` or fixes the bug here and asks you
+either signs off the example in `COMPARE.md` or fixes the bug here and asks you
 to re-run.
 
 ## The loop
