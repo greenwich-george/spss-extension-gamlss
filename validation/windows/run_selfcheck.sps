@@ -1,3 +1,4 @@
+﻿* Encoding: UTF-8.
 * =====================================================================
 * TIER A -- automated self-check.  Run this whole file in SPSS.
 *
@@ -12,17 +13,17 @@
 * =====================================================================.
 
 BEGIN PROGRAM R.
-REPO <- "<<REPO>>"
+REPO <- "C:/Users/gf0021s/Dev/spss-extension-gamlss"
 source(file.path(REPO, "validation", "windows", "selfcheck.R"))
 END PROGRAM.
 
-GET FILE='<<REPO>>/validation/data/rent.sav'.
+GET FILE='C:/Users/gf0021s/Dev/spss-extension-gamlss/validation/data/rent.sav'.
 DATASET NAME rent.
 BEGIN PROGRAM R.
 run_case("ex1_rent_GA", dep = "R", mu = c("Fl", "A"), family = "GA")
 END PROGRAM.
 
-GET FILE='<<REPO>>/validation/data/abdom.sav'.
+GET FILE='C:/Users/gf0021s/Dev/spss-extension-gamlss/validation/data/abdom.sav'.
 DATASET NAME abdom.
 BEGIN PROGRAM R.
 run_case("ex2_abdom_BCT",  dep = "y", mu = "x", sigma = "x",
@@ -31,7 +32,7 @@ run_case("ex4_abdom_BCCG", dep = "y", mu = "x", sigma = "x",
          musmooth = "PB", sigmasmooth = "PB", family = "BCCG")
 END PROGRAM.
 
-GET FILE='<<REPO>>/validation/data/aids.sav'.
+GET FILE='C:/Users/gf0021s/Dev/spss-extension-gamlss/validation/data/aids.sav'.
 DATASET NAME aids.
 BEGIN PROGRAM R.
 run_case("ex3_aids_PO",  dep = "y", mu = c("x", "qrt"), musmooth = "PB", family = "PO")

@@ -1,3 +1,4 @@
+﻿* Encoding: UTF-8.
 * =====================================================================
 * Validation suite -- the four reproducibility examples run through the
 * installed STATS GAMLSS command. Compare the Viewer output against the
@@ -15,7 +16,7 @@
 * Expect: deviance 27988.20, AIC 27996.20, SBC 28018.55;
 *         Fl 0.0111511, A 0.0032598.
 * ---------------------------------------------------------------------.
-GET FILE='<<REPO>>/validation/data/rent.sav'.
+GET FILE='C:/Users/gf0021s/Dev/spss-extension-gamlss/validation/data/rent.sav'.
 DATASET NAME rent.
 STATS GAMLSS DEPENDENT = R
   /MODEL   MU = Fl A
@@ -27,7 +28,7 @@ STATS GAMLSS DEPENDENT = R
 * Expect: deviance 4770.99, AIC 4794.52, SBC 4846.43;
 *         centiles at x=25 -> 5th 188.73, 50th 205.39, 95th 223.70.
 * ---------------------------------------------------------------------.
-GET FILE='<<REPO>>/validation/data/abdom.sav'.
+GET FILE='C:/Users/gf0021s/Dev/spss-extension-gamlss/validation/data/abdom.sav'.
 DATASET NAME abdom.
 STATS GAMLSS DEPENDENT = y
   /MODEL   MU = x  MUSMOOTH = PB  SIGMA = x  SIGMASMOOTH = PB
@@ -39,7 +40,7 @@ STATS GAMLSS DEPENDENT = y
 * Expect: PO  deviance 387.15, AIC 407.57;
 *         NBI deviance 366.93, AIC 390.10 (NBI preferred).
 * ---------------------------------------------------------------------.
-GET FILE='<<REPO>>/validation/data/aids.sav'.
+GET FILE='C:/Users/gf0021s/Dev/spss-extension-gamlss/validation/data/aids.sav'.
 DATASET NAME aids.
 STATS GAMLSS DEPENDENT = y
   /MODEL   MU = x qrt  MUSMOOTH = PB
