@@ -269,7 +269,11 @@ gamlss.fitTable <- function(m, famObj) {
                   sprintf("%.4f", deviance(m)),
                   sprintf("%.4f", GAIC(m, k = 2)),
                   sprintf("%.4f", GAIC(m, k = log(nobs(m)))),
-                  as.character(m$df.fit),
+                  # df is integer for linear models, fractional (effective df)
+                  # for pb()/additive terms; show 3 dp only when fractional.
+                  if (isTRUE(all.equal(m$df.fit, round(m$df.fit))))
+                      as.character(round(m$df.fit))
+                  else sprintf("%.3f", m$df.fit),
                   sprintf("%.6f", Rsq(m))),
         stringsAsFactors = FALSE)
 }
