@@ -47,15 +47,14 @@ two ways to make `STATS GAMLSS` available.
 
 ### Option A — install the bundle (recommended for end users)
 
-If a release `STATS_GAMLSS.spe` is available, install it via
-*Extensions ▸ Install Local Extension Bundle…*. To build one yourself:
+1. Download `STATS_GAMLSS.spe` from the
+   [latest release](https://github.com/greenwich-george/spss-extension-gamlss/releases).
+2. In SPSS: *Extensions ▸ Install Local Extension Bundle…* → select the `.spe`.
 
-1. *Extensions ▸ Create Extension Bundle…*
-2. Name `STATS GAMLSS`; add a version, summary, and author.
-3. **Required files:** `src/STATS_GAMLSS.xml` and `src/STATS_GAMLSS.R`
-   (plus the optional `dialog/STATS_GAMLSS.spd`, if you've built one).
-4. **Required R packages:** `gamlss`.
-5. Save as `dist/STATS_GAMLSS.spe`, then *Install Local Extension Bundle…*.
+To rebuild the bundle yourself, run `bash build/build_spe.sh` (produces
+`dist/STATS_GAMLSS.spe` from `src/`), or use SPSS's *Extensions ▸ Create
+Extension Bundle…* with `src/STATS_GAMLSS.xml` + `src/STATS_GAMLSS.R` and
+`gamlss` as a required R package.
 
 ### Option B — load from source (recommended while developing)
 
