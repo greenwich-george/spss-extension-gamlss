@@ -11,7 +11,8 @@ STATS GAMLSS DEPENDENT = yvar
             SIGMA = varlist [SIGMASMOOTH = NONE** | PB]
             NU = varlist  [NUSMOOTH = NONE** | PB]
             TAU = varlist [TAUSMOOTH = NONE** | PB]
-  /FAMILY   DIST = NO** | GA | IG | LO | BCCG | BCT | BCPE | PO | NBI | NBII
+  /FAMILY   DIST = NO** | GA | IG | LO | LOGNO | WEI | TF | BCCG | BCT | BCPE
+                  | PO | NBI | NBII | ZIP | ZINBI
   /OPTIONS  METHOD = RS** | CG | MIXED   NCYC = 20   MISSING = LISTWISE
   /OUTPUT   SUMMARY** FITSTATS** DIAGPLOT** WORMPLOT TERMPLOT CENTILES  (each YES/NO)
   /SAVE     FITTED = name  RESIDUALS = name  [DATASET = name]
@@ -27,12 +28,16 @@ STATS GAMLSS DEPENDENT = yvar
   the **continuous** terms of that parameter in `pb()` penalized B-splines
   (factor terms are left as-is).
 - **`/FAMILY DIST`** — the distribution from `gamlss.dist`. Continuous: `NO`
-  (normal), `GA` (gamma), `IG`, `LO`, `BCCG` (3-param), `BCT`/`BCPE` (4-param).
-  Counts: `PO` (Poisson), `NBI`/`NBII` (negative binomial).
+  (normal), `GA` (gamma), `IG` (inverse Gaussian), `LO` (logistic), `LOGNO`
+  (log-normal), `WEI` (Weibull), `TF` (t-family), `BCCG` (3-param),
+  `BCT`/`BCPE` (4-param). Counts: `PO` (Poisson), `NBI`/`NBII` (negative
+  binomial), `ZIP`/`ZINBI` (zero-inflated).
 - **`/OPTIONS`** — `METHOD` is the fitting algorithm (`RS`, `CG`, or `MIXED`);
   `NCYC` the max iterations; `MISSING` is listwise.
-- **`/OUTPUT`** — which results to show: parameter estimates, fit statistics,
-  the 4-panel residual diagnostic, worm plot, term plot, and centile curves.
+- **`/OUTPUT`** — which results to show: parameter estimates; fit statistics
+  (including a **Converged** flag); `DIAGPLOT` gives the 4-panel residual
+  diagnostic **plus a residual-moments table** (mean, variance, skewness,
+  kurtosis, Filliben correlation); plus worm plot, term plot, and centile curves.
 - **`/SAVE`** — write fitted values / residuals out (see note below).
 
 ## Examples
