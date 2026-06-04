@@ -47,23 +47,25 @@ Run <- function(args) {
         spsspkg.Template("TAU",         subc = "MODEL", ktype = "existingvarlist",
                          var = "tau",   islist = TRUE),
         spsspkg.Template("MUSMOOTH",    subc = "MODEL", ktype = "str",
-                         var = "musmooth",    vallist = list("NONE", "PB")),
+                         var = "musmooth",    vallist = list("none", "pb")),
         spsspkg.Template("SIGMASMOOTH", subc = "MODEL", ktype = "str",
-                         var = "sigmasmooth", vallist = list("NONE", "PB")),
+                         var = "sigmasmooth", vallist = list("none", "pb")),
         spsspkg.Template("NUSMOOTH",    subc = "MODEL", ktype = "str",
-                         var = "nusmooth",    vallist = list("NONE", "PB")),
+                         var = "nusmooth",    vallist = list("none", "pb")),
         spsspkg.Template("TAUSMOOTH",   subc = "MODEL", ktype = "str",
-                         var = "tausmooth",   vallist = list("NONE", "PB")),
+                         var = "tausmooth",   vallist = list("none", "pb")),
 
+        # SPSS passes keyword values in lower case, so value lists must be
+        # lower case; the worker upper-cases them back for gamlss.
         spsspkg.Template("DIST",        subc = "FAMILY", ktype = "str", var = "family",
-                         vallist = list("NO", "GA", "IG", "LO", "BCCG",
-                                        "BCT", "BCPE", "PO", "NBI", "NBII")),
+                         vallist = list("no", "ga", "ig", "lo", "bccg",
+                                        "bct", "bcpe", "po", "nbi", "nbii")),
 
         spsspkg.Template("METHOD",      subc = "OPTIONS", ktype = "str", var = "method",
-                         vallist = list("RS", "CG", "MIXED")),
+                         vallist = list("rs", "cg", "mixed")),
         spsspkg.Template("NCYC",        subc = "OPTIONS", ktype = "int", var = "ncyc"),
         spsspkg.Template("MISSING",     subc = "OPTIONS", ktype = "str", var = "missingopt",
-                         vallist = list("LISTWISE")),
+                         vallist = list("listwise")),
 
         spsspkg.Template("SUMMARY",     subc = "OUTPUT", ktype = "bool", var = "prtsummary"),
         spsspkg.Template("FITSTATS",    subc = "OUTPUT", ktype = "bool", var = "prtfitstats"),
@@ -116,6 +118,14 @@ gamlssWorker <- function(dependent = NULL,
     if (!requireNamespace("gamlss", quietly = TRUE))
         stop(gtxt("The R package 'gamlss' is not installed in SPSS's R. See docs/install.md."))
     suppressMessages(library(gamlss))
+
+    # SPSS delivers keyword values in lower case; normalise to the case the
+    # rest of the worker and the gamlss family names expect. (Defaults set in
+    # the signature are already upper case; toupper leaves them unchanged.)
+    family <- toupper(family)
+    method <- toupper(method); missingopt <- toupper(missingopt)
+    musmooth <- toupper(musmooth); sigmasmooth <- toupper(sigmasmooth)
+    nusmooth  <- toupper(nusmooth);  tausmooth <- toupper(tausmooth)
 
     if (is.null(dependent))
         stop(gtxt("DEPENDENT is required."))
