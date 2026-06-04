@@ -13,6 +13,8 @@ distribution (location, scale, and shape) depend on predictors, with optional
 smooth terms — useful for skewed/heavy-tailed data, growth/centile curves,
 overdispersed counts, and more.
 
+📖 **[Documentation & install guide → greenwich-george.github.io/spss-extension-gamlss](https://greenwich-george.github.io/spss-extension-gamlss/)**
+
 ## Status
 
 **MVP complete and validated end-to-end.** The command reproduces R `gamlss`
